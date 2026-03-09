@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>福島遠征 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #6d5b85;
+      --secondary-color: #9b89b3;
+      --bg-color: #f3f0f7;
+      --white: #ffffff;
+      --accent: #dcd0eb;
+      --link-color: #7a6a94;
+    }
+    body { background-color: var(--bg-color); font-family: 'Noto Sans JP', sans-serif; color: #444; margin: 0; padding: 10px; }
+    .container { max-width: 600px; margin: 0 auto; }
+    header { text-align: center; padding: 25px 0; background: var(--white); border-radius: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    h1 { font-family: 'M PLUS Rounded 1c', sans-serif; color: var(--primary-color); margin: 0; font-size: 24px; }
+    .subtitle { color: #888; font-size: 13px; margin-top: 5px; font-weight: bold; }
+
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 8px; }
+    .tabs-sub { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 20px; }
+    .tab-btn { padding: 12px 5px; border: none; background: #e6e0ed; color: var(--primary-color); cursor: pointer; border-radius: 10px; font-weight: bold; font-size: 12px; transition: 0.3s; }
+    .tab-btn.active { background: var(--primary-color); color: var(--white); }
+
+    .content-section { display: none; background: var(--white); padding: 20px; border-radius: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
+    .content-section.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    h2 { font-family: 'M PLUS Rounded 1c', sans-serif; font-size: 18px; color: var(--primary-color); border-bottom: 3px solid var(--bg-color); padding-bottom: 8px; margin-top: 0; }
+    h3 { font-size: 15px; color: var(--secondary-color); margin: 15px 0 5px; }
+
+    .info-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+    .info-table td { padding: 12px 5px; border-bottom: 1px solid #f9f9f9; vertical-align: top; font-size: 14px; }
+    .time { width: 60px; font-weight: 700; color: var(--secondary-color); }
+    .spot-link { color: var(--link-color); text-decoration: none; font-weight: bold; border-bottom: 1px dashed var(--link-color); }
+    .memo-small { font-size: 12px; color: #777; margin-top: 4px; display: block; }
+
+    .checklist { display: flex; flex-direction: column; gap: 8px; }
+    .check-item { font-size: 14px; display: flex; align-items: center; padding: 10px; border-radius: 8px; background: #fcfaff; border: 1px solid #eee; }
+    .check-item input { width: 18px; height: 18px; margin-right: 12px; accent-color: var(--primary-color); }
+
+    .budget-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    .budget-table th, .budget-table td { border: 1px solid #eee; padding: 8px 4px; text-align: center; }
+    .budget-table th { background: #f4f1f8; color: var(--primary-color); }
+    .budget-table input { width: 90%; padding: 5px; border: 1px solid #ddd; border-radius: 4px; text-align: right; }
+    .category-row { background: #fafafa; font-weight: bold; text-align: left !important; padding-left: 10px !important; color: var(--primary-color); }
+    .total-row { background: var(--primary-color); color: white; font-weight: bold; font-size: 14px; }
+    .diff-plus { color: #6d5b85; }
+    .diff-minus { color: #d9534f; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>🌸 福島遠征のしおり</h1>
+    <div class="subtitle">2026.03.20 - 03.23 | 一人旅・合唱アンコン</div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab(event, 'day1')">3/20(金)</button>
+    <button class="tab-btn" onclick="showTab(event, 'day2')">3/21(土)</button>
+    <button class="tab-btn" onclick="showTab(event, 'day3')">3/22(日)</button>
+    <button class="tab-btn" onclick="showTab(event, 'day4')">3/23(月)</button>
+  </div>
+  <div class="tabs-sub">
+    <button class="tab-btn" onclick="showTab(event, 'items')">持ち物リスト</button>
+    <button class="tab-btn" onclick="showTab(event, 'budget')">予算管理表</button>
+  </div>
+
+  <div id="day1" class="content-section active">
+    <h2>1日目：東京観光・移動</h2>
+    <table class="info-table">
+      <tr><td class="time">06:28</td><td>名古屋駅 発 (東海道新幹線 のぞみ288号)</td></tr>
+      <tr><td class="time">08:03</td><td>東京駅 着</td></tr>
+      <tr><td class="time">AM</td><td><a href="https://www.kunaicho.go.jp/event/higashigyoen/higashigyoen.html" class="spot-link" target="_blank">皇居東御苑</a> 散策</td></tr>
+      <tr><td class="time">11:30</td><td><a href="https://mimt.jp/cafe1894/" class="spot-link" target="_blank">Café 1894</a><span class="memo-small">昼食：2,600円</span></td></tr>
+      <tr><td class="time">PM</td><td><a href="http://jptower-kitte.jp/kittegarden/" class="spot-link" target="_blank">KITTEガーデン</a></td></tr>
+      <tr><td class="time">13:36</td><td>東京駅 発 (東北新幹線 やまびこ63号)</td></tr>
+      <tr><td class="time">15:11</td><td>福島駅 着・夕食(1,000円)</td></tr>
+    </table>
+  </div>
+
+  <div id="day2" class="content-section">
+    <h2>2日目：アンコン本番</h2>
+    <table class="info-table">
+      <tr><td class="time">AM</td><td>ホテル朝食</td></tr>
+      <tr><td class="time">日中</td><td><strong>ふくしん夢の音楽堂</strong><span class="memo-small">合唱アンサンブルコンテスト全国大会</span></td></tr>
+      <tr><td class="time">18:00</td><td>本番後 打ち上げ！<span class="memo-small">予算：3,000円</span></td></tr>
+    </table>
+  </div>
+
+  <div id="day3" class="content-section">
+    <h2>3日目：飯坂温泉満喫</h2>
+    <table class="info-table">
+      <tr><td class="time">09:32</td><td>福島駅 発 (福島交通飯坂線)</td></tr>
+      <tr><td class="time">09:54</td><td>飯坂温泉駅 着</td></tr>
+      <tr><td class="time">AM</td><td><a href="https://iizaka.com/spa/" class="spot-link" target="_blank">飯坂温泉 湯巡り</a><span class="memo-small">鯖湖湯・タオルセット(600円)</span></td></tr>
+      <tr><td class="time">18:00</td><td><a href="https://www.gyouza-terui.com/iizaka/" class="spot-link" target="_blank">円盤餃子 照井</a><span class="memo-small">夕食：3,000円</span></td></tr>
+      <tr><td class="time">20:00</td><td>温泉街の居酒屋 (3,000円)</td></tr>
+      <tr><td class="time">22:20</td><td>飯坂温泉駅 発 (福島交通飯坂線 終電)</td></tr>
+    </table>
+  </div>
+
+  <div id="day4" class="content-section">
+    <h2>4日目：お土産・帰路</h2>
+    <table class="info-table">
+      <tr><td class="time">AM</td><td><a href="https://www.s-pal.jp/fukushima/" class="spot-link" target="_blank">S-PAL福島</a>でお土産購入<span class="memo-small">予算：5,000円</span></td></tr>
+      <tr><td class="time">12:00</td><td>福島ラストランチ (1,200円)</td></tr>
+      <tr><td class="time">14:16</td><td>福島駅 発 (東北新幹線 やまびこ142号)</td></tr>
+      <tr><td class="time">17:21</td><td>東京駅 発 (東海道新幹線 のぞみ273号)</td></tr>
+      <tr><td class="time">18:56</td><td>名古屋駅 着</td></tr>
+    </table>
+  </div>
+
+  <div id="items" class="content-section">
+    <h2>🧳 持ち物リスト</h2>
+    <h3>必須・貴重品</h3>
+    <div class="checklist">
+      <label class="check-item"><input type="checkbox">財布・スマホ・充電器</label>
+      <label class="check-item"><input type="checkbox">モバイルバッテリー</label>
+      <label class="check-item"><input type="checkbox">折り畳み傘</label>
+    </div>
+    <h3>合唱本番用</h3>
+    <div class="checklist">
+      <label class="check-item"><input type="checkbox">楽譜・譜面台・クリアファイル(2枚)</label>
+      <label class="check-item"><input type="checkbox">本番用衣装・靴</label>
+      <label class="check-item"><input type="checkbox">のど飴・加湿マスク</label>
+    </div>
+    <h3>衣類・温泉巡り</h3>
+    <div class="checklist">
+      <label class="check-item"><input type="checkbox">着替え(3日分)・温泉用の服</label>
+      <label class="check-item"><input type="checkbox">エコバッグ・ビニール袋(数枚)</label>
+      <label class="check-item"><input type="checkbox">洗面用具セット(ミニボトル)</label>
+    </div>
+  </div>
+
+  <div id="budget" class="content-section">
+    <h2>💰 予算管理表</h2>
+    <table class="budget-table">
+      <thead><tr><th>項目</th><th>予定</th><th>実績</th><th>差額</th></tr></thead>
+      <tbody id="budget-rows">
+        <tr><td colspan="4" class="category-row">■ 食費</td></tr>
+        <tr class="item-row"><td>Cafe 1894 / 夕食(1日)</td><td><input type="number" class="plan" value="3600"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="item-row"><td>本番後 打ち上げ(2日目)</td><td><input type="number" class="plan" value="4000"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="item-row"><td>飯坂(ランチ/餃子/居酒屋)</td><td><input type="number" class="plan" value="7200"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="item-row"><td>ランチ(4日目)</td><td><input type="number" class="plan" value="1200"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr><td colspan="4" class="category-row">■ 観光・移動・土産</td></tr>
+        <tr class="item-row"><td>飯坂フリー切符 / タオル</td><td><input type="number" class="plan" value="1600"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="item-row"><td>お土産代</td><td><input type="number" class="plan" value="5000"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="item-row"><td>予備費</td><td><input type="number" class="plan" value="7400"></td><td><input type="number" class="actual" value="0"></td><td class="diff">0</td></tr>
+        <tr class="total-row"><td>合計</td><td id="total-plan">0</td><td id="total-actual">0</td><td id="total-diff">0</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+  function showTab(event, tabId) {
+    document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function calculate() {
+    let tp = 0, ta = 0;
+    document.querySelectorAll('.item-row').forEach(row => {
+      let p = Number(row.querySelector('.plan').value) || 0;
+      let a = Number(row.querySelector('.actual').value) || 0;
+      let d = p - a;
+      let dCell = row.querySelector('.diff');
+      dCell.textContent = d.toLocaleString();
+      dCell.className = 'diff ' + (d < 0 ? 'diff-minus' : 'diff-plus');
+      tp += p; ta += a;
+    });
+    document.getElementById('total-plan').textContent = tp.toLocaleString();
+    document.getElementById('total-actual').textContent = ta.toLocaleString();
+    let td = tp - ta;
+    let tdCell = document.getElementById('total-diff');
+    tdCell.textContent = td.toLocaleString();
+    tdCell.className = (td < 0 ? 'diff-minus' : '');
+  }
+
+  document.getElementById('budget-rows').addEventListener('input', calculate);
+  window.onload = calculate;
+</script>
+</body>
+</html>
